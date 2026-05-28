@@ -1,0 +1,102 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="Хранилище GlobalFoodModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="principal_id" Type="int" Nullable="false" />
+    <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="version" Type="int" />
+    <Property Name="definition" Type="varbinary(max)" />
+  </EntityType>
+  <EntityType Name="Заказы">
+    <Key>
+      <PropertyRef Name="ID_Заказа" />
+    </Key>
+    <Property Name="ID_Заказа" Type="int" Nullable="false" />
+    <Property Name="ID_Клиента" Type="int" />
+    <Property Name="ID_Сотрудника" Type="int" />
+    <Property Name="ID_Блюда" Type="int" />
+    <Property Name="Дата_Заказа" Type="datetime" />
+  </EntityType>
+  <EntityType Name="Клиенты">
+    <Key>
+      <PropertyRef Name="ID_Клиента" />
+    </Key>
+    <Property Name="ID_Клиента" Type="int" Nullable="false" />
+    <Property Name="ФИО_Клиента" Type="nvarchar" MaxLength="100" />
+    <Property Name="Телефон" Type="nvarchar" MaxLength="20" />
+  </EntityType>
+  <EntityType Name="Меню">
+    <Key>
+      <PropertyRef Name="ID_Блюда" />
+    </Key>
+    <Property Name="ID_Блюда" Type="int" Nullable="false" />
+    <Property Name="Название_Блюда" Type="nvarchar" MaxLength="100" />
+    <Property Name="Цена" Type="decimal" Precision="10" Scale="2" />
+  </EntityType>
+  <EntityType Name="Сотрудники">
+    <Key>
+      <PropertyRef Name="ID_Сотрудника" />
+    </Key>
+    <Property Name="ID_Сотрудника" Type="int" Nullable="false" />
+    <Property Name="ФИО" Type="nvarchar" MaxLength="100" />
+    <Property Name="Должность" Type="nvarchar" MaxLength="50" />
+  </EntityType>
+  <Association Name="FK__Заказы__ID_Блюда__3F466844">
+    <End Role="Меню" Type="Self.Меню" Multiplicity="0..1" />
+    <End Role="Заказы" Type="Self.Заказы" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Меню">
+        <PropertyRef Name="ID_Блюда" />
+      </Principal>
+      <Dependent Role="Заказы">
+        <PropertyRef Name="ID_Блюда" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Заказы__ID_Клиен__3D5E1FD2">
+    <End Role="Клиенты" Type="Self.Клиенты" Multiplicity="0..1" />
+    <End Role="Заказы" Type="Self.Заказы" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Клиенты">
+        <PropertyRef Name="ID_Клиента" />
+      </Principal>
+      <Dependent Role="Заказы">
+        <PropertyRef Name="ID_Клиента" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Заказы__ID_Сотру__3E52440B">
+    <End Role="Сотрудники" Type="Self.Сотрудники" Multiplicity="0..1" />
+    <End Role="Заказы" Type="Self.Заказы" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Сотрудники">
+        <PropertyRef Name="ID_Сотрудника" />
+      </Principal>
+      <Dependent Role="Заказы">
+        <PropertyRef Name="ID_Сотрудника" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="Хранилище GlobalFoodModelContainer">
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Заказы" EntityType="Self.Заказы" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Клиенты" EntityType="Self.Клиенты" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Меню" EntityType="Self.Меню" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Сотрудники" EntityType="Self.Сотрудники" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK__Заказы__ID_Блюда__3F466844" Association="Self.FK__Заказы__ID_Блюда__3F466844">
+      <End Role="Меню" EntitySet="Меню" />
+      <End Role="Заказы" EntitySet="Заказы" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Заказы__ID_Клиен__3D5E1FD2" Association="Self.FK__Заказы__ID_Клиен__3D5E1FD2">
+      <End Role="Клиенты" EntitySet="Клиенты" />
+      <End Role="Заказы" EntitySet="Заказы" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Заказы__ID_Сотру__3E52440B" Association="Self.FK__Заказы__ID_Сотру__3E52440B">
+      <End Role="Сотрудники" EntitySet="Сотрудники" />
+      <End Role="Заказы" EntitySet="Заказы" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

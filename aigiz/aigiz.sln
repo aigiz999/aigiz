@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36327.8 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "aigiz", "aigiz\aigiz.csproj", "{8084CCA1-CE2C-4403-B7B1-EEA56FF28290}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8084CCA1-CE2C-4403-B7B1-EEA56FF28290}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8084CCA1-CE2C-4403-B7B1-EEA56FF28290}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8084CCA1-CE2C-4403-B7B1-EEA56FF28290}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8084CCA1-CE2C-4403-B7B1-EEA56FF28290}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F8A1A64A-439A-47FA-BE3C-E12E14209AE0}
+	EndGlobalSection
+EndGlobal
